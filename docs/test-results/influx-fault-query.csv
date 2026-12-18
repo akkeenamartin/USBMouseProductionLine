@@ -1,0 +1,3 @@
+,result,table,_start,_stop,_time,_value,_field,_measurement,line,machine,session
+,_result,0,1970-01-01T00:00:00Z,2026-12-18T09:26:15.954042758Z,2026-12-18T09:25:57.384812Z,1,fault_count,mouse_machine_events,A,Conveyor,91d28c73-674d-46a7-b681-282c75140dc3
+

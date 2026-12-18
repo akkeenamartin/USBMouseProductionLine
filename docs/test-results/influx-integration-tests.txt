@@ -1,0 +1,40 @@
+test_env_is_literal_and_does_not_execute (test_database.DatabaseTests.test_env_is_literal_and_does_not_execute) ... ok
+test_exhaustion_and_later_recovery_are_counted (test_database.DatabaseTests.test_exhaustion_and_later_recovery_are_counted) ... ok
+test_fault_has_separate_machine_measurement (test_database.DatabaseTests.test_fault_has_separate_machine_measurement) ... ok
+test_hmi_keeps_ticking_during_slow_database_write (test_database.DatabaseTests.test_hmi_keeps_ticking_during_slow_database_write) ... ok
+test_measurements_fields_and_escaping (test_database.DatabaseTests.test_measurements_fields_and_escaping) ... ok
+test_permanent_failure_only_attempted_once (test_database.DatabaseTests.test_permanent_failure_only_attempted_once) ... ok
+test_queue_is_bounded_and_submit_never_waits_for_network (test_database.DatabaseTests.test_queue_is_bounded_and_submit_never_waits_for_network) ... ok
+test_retry_uses_identical_payload_and_succeeds (test_database.DatabaseTests.test_retry_uses_identical_payload_and_succeeds) ... ok
+test_settings_hide_token_and_validate_url (test_database.DatabaseTests.test_settings_hide_token_and_validate_url) ... ok
+test_auth_failure_is_not_retried_or_leaked (test_database.HTTPTests.test_auth_failure_is_not_retried_or_leaked) ... ok
+test_server_failure_is_retryable (test_database.HTTPTests.test_server_failure_is_retryable) ... ok
+test_write_uses_auth_and_explicit_microsecond_precision (test_database.HTTPTests.test_write_uses_auth_and_explicit_microsecond_precision) ... ok
+test_close_cancels_timer_and_is_idempotent (test_hmi.HMITests.test_close_cancels_timer_and_is_idempotent) ... ok
+test_completion_updates_log_counters_and_readings (test_hmi.HMITests.test_completion_updates_log_counters_and_readings) ... ok
+test_fault_display_latching_and_recovery (test_hmi.HMITests.test_fault_display_latching_and_recovery) ... ok
+test_initial_controls_and_values (test_hmi.HMITests.test_initial_controls_and_values) ... ok
+test_log_is_bounded_without_resetting_counts (test_hmi.HMITests.test_log_is_bounded_without_resetting_counts) ... ok
+test_real_event_loop_advances_then_stops (test_hmi.HMITests.test_real_event_loop_advances_then_stops) ... ok
+test_rejection_reason_visible (test_hmi.HMITests.test_rejection_reason_visible) ... ok
+test_repeated_start_keeps_single_timer (test_hmi.HMITests.test_repeated_start_keeps_single_timer) ... ok
+test_stop_cancels_timer_and_resume_keeps_unit (test_hmi.HMITests.test_stop_cancels_timer_and_resume_keeps_unit) ... ok
+test_bad_configuration_rejected (test_production.ProductionTests.test_bad_configuration_rejected) ... ok
+test_complete_mouse_in_stage_order (test_production.ProductionTests.test_complete_mouse_in_stage_order) ... ok
+test_idle_line_does_not_process (test_production.ProductionTests.test_idle_line_does_not_process) ... ok
+test_inclusive_inspection_limits (test_production.ProductionTests.test_inclusive_inspection_limits) ... ok
+test_invalid_readings_rejected (test_production.ProductionTests.test_invalid_readings_rejected) ... ok
+test_jam_latches_until_reset_then_requires_start (test_production.ProductionTests.test_jam_latches_until_reset_then_requires_start) ... ok
+test_long_run_counter_accounting (test_production.ProductionTests.test_long_run_counter_accounting) ... ok
+test_misplaced_readings_do_not_change_state (test_production.ProductionTests.test_misplaced_readings_do_not_change_state) ... ok
+test_qc_records_multiple_failures (test_production.ProductionTests.test_qc_records_multiple_failures) ... ok
+test_qc_rejects_each_failed_criterion (test_production.ProductionTests.test_qc_rejects_each_failed_criterion) ... ok
+test_reset_does_not_clear_counts_or_repeat_passed_stage (test_production.ProductionTests.test_reset_does_not_clear_counts_or_repeat_passed_stage) ... ok
+test_same_seed_reproduces_results (test_production.ProductionTests.test_same_seed_reproduces_results) ... ok
+test_specific_rejection_at_each_stage (test_production.ProductionTests.test_specific_rejection_at_each_stage) ... ok
+test_stop_and_start_preserve_current_unit (test_production.ProductionTests.test_stop_and_start_preserve_current_unit) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 3.712s
+
+OK

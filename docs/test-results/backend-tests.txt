@@ -1,0 +1,19 @@
+test_bad_configuration_rejected (test_production.ProductionTests.test_bad_configuration_rejected) ... ok
+test_complete_mouse_in_stage_order (test_production.ProductionTests.test_complete_mouse_in_stage_order) ... ok
+test_idle_line_does_not_process (test_production.ProductionTests.test_idle_line_does_not_process) ... ok
+test_inclusive_inspection_limits (test_production.ProductionTests.test_inclusive_inspection_limits) ... ok
+test_invalid_readings_rejected (test_production.ProductionTests.test_invalid_readings_rejected) ... ok
+test_jam_latches_until_reset_then_requires_start (test_production.ProductionTests.test_jam_latches_until_reset_then_requires_start) ... ok
+test_long_run_counter_accounting (test_production.ProductionTests.test_long_run_counter_accounting) ... ok
+test_misplaced_readings_do_not_change_state (test_production.ProductionTests.test_misplaced_readings_do_not_change_state) ... ok
+test_qc_records_multiple_failures (test_production.ProductionTests.test_qc_records_multiple_failures) ... ok
+test_qc_rejects_each_failed_criterion (test_production.ProductionTests.test_qc_rejects_each_failed_criterion) ... ok
+test_reset_does_not_clear_counts_or_repeat_passed_stage (test_production.ProductionTests.test_reset_does_not_clear_counts_or_repeat_passed_stage) ... ok
+test_same_seed_reproduces_results (test_production.ProductionTests.test_same_seed_reproduces_results) ... ok
+test_specific_rejection_at_each_stage (test_production.ProductionTests.test_specific_rejection_at_each_stage) ... ok
+test_stop_and_start_preserve_current_unit (test_production.ProductionTests.test_stop_and_start_preserve_current_unit) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.020s
+
+OK

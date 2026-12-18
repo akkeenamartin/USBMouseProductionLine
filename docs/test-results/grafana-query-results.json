@@ -1,0 +1,377 @@
+{
+  "1": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "import \"array\"\ncounted = from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"completed_delta\")\n  |> keep(columns: [\"_value\"])\ncounted_sum = union(tables: [array.from(rows: [{_value: 0}]), counted])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\ncounted_sum"
+          },
+          "fields": [
+            {
+              "name": "_value",
+              "type": "number",
+              "typeInfo": {
+                "frame": "int64",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              2
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "2": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "import \"array\"\ncounted = from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"rejected_delta\")\n  |> keep(columns: [\"_value\"])\ncounted_sum = union(tables: [array.from(rows: [{_value: 0}]), counted])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\ncounted_sum"
+          },
+          "fields": [
+            {
+              "name": "_value",
+              "type": "number",
+              "typeInfo": {
+                "frame": "int64",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "3": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "import \"array\"\ncompleted = from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"completed_delta\")\n  |> keep(columns: [\"_value\"])\ncompleted_sum = union(tables: [array.from(rows: [{_value: 0}]), completed])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\nrejected = from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"rejected_delta\")\n  |> keep(columns: [\"_value\"])\nrejected_sum = union(tables: [array.from(rows: [{_value: 0}]), rejected])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\nc = completed_sum |> findRecord(fn: (key) => true, idx: 0)\nr = rejected_sum |> findRecord(fn: (key) => true, idx: 0)\ntotal = float(v: c._value + r._value)\narray.from(rows: [{_value: if total > 0.0 then 100.0 * float(v: r._value) / total else 0.0}])"
+          },
+          "fields": [
+            {
+              "name": "_value",
+              "type": "number",
+              "typeInfo": {
+                "frame": "float64",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              33.333333333333336
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "4": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "import \"array\"\ncounted = from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_machine_events\" and r._field == \"fault_count\")\n  |> keep(columns: [\"_value\"])\ncounted_sum = union(tables: [array.from(rows: [{_value: 0}]), counted])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\ncounted_sum"
+          },
+          "fields": [
+            {
+              "name": "_value",
+              "type": "number",
+              "typeInfo": {
+                "frame": "int64",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "5": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_inspection\" and r._field == \"usb_voltage\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: 1s, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])"
+          },
+          "fields": [
+            {
+              "name": "Time",
+              "type": "time",
+              "typeInfo": {
+                "frame": "time.Time",
+                "nullable": true
+              }
+            },
+            {
+              "name": "Value",
+              "type": "number",
+              "typeInfo": {
+                "frame": "float64",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              1797586369000
+            ],
+            [
+              4.833333333333333
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "6": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_inspection\" and r._field == \"sensor_response_ms\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: 1s, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])"
+          },
+          "fields": [
+            {
+              "name": "Time",
+              "type": "time",
+              "typeInfo": {
+                "frame": "time.Time",
+                "nullable": true
+              }
+            },
+            {
+              "name": "Value",
+              "type": "number",
+              "typeInfo": {
+                "frame": "float64",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              1797586369000
+            ],
+            [
+              8
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "7": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_inspection\" and r._field == \"buttons_passed\")\n  |> map(fn: (r) => ({r with _value: if r._value then 100.0 else 0.0}))\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: 1s, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])"
+          },
+          "fields": [
+            {
+              "name": "Time",
+              "type": "time",
+              "typeInfo": {
+                "frame": "time.Time",
+                "nullable": true
+              }
+            },
+            {
+              "name": "Value",
+              "type": "number",
+              "typeInfo": {
+                "frame": "float64",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              1797586369000
+            ],
+            [
+              66.66666666666667
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "8": {
+    "status": 200,
+    "frames": [
+      {
+        "schema": {
+          "refId": "A",
+          "meta": {
+            "typeVersion": [
+              0,
+              0
+            ],
+            "executedQueryString": "from(bucket: \"mouse-production\")\n  |> range(start: 2026-12-18T08:33:08.655Z, stop: 2026-12-18T09:33:10.655Z)\n  |> filter(fn: (r) => r.session =~ /^768f1211-8285-4342-a888-dcd4e00c9b48$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\")\n  |> filter(fn: (r) => r.result == \"Rejected\" or r.result == \"Fault\")\n  |> filter(fn: (r) => r._field == \"reason\" or r._field == \"stage\" or r._field == \"mouse_id\")\n  |> pivot(rowKey: [\"_time\", \"session\", \"result\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [])\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 10)\n  |> keep(columns: [\"_time\", \"mouse_id\", \"result\", \"stage\", \"reason\"])"
+          },
+          "fields": [
+            {
+              "name": "_time",
+              "type": "time",
+              "typeInfo": {
+                "frame": "time.Time",
+                "nullable": true
+              }
+            },
+            {
+              "name": "result",
+              "type": "string",
+              "typeInfo": {
+                "frame": "string",
+                "nullable": true
+              },
+              "labels": {}
+            },
+            {
+              "name": "mouse_id",
+              "type": "number",
+              "typeInfo": {
+                "frame": "int64",
+                "nullable": true
+              },
+              "labels": {}
+            },
+            {
+              "name": "reason",
+              "type": "string",
+              "typeInfo": {
+                "frame": "string",
+                "nullable": true
+              },
+              "labels": {}
+            },
+            {
+              "name": "stage",
+              "type": "string",
+              "typeInfo": {
+                "frame": "string",
+                "nullable": true
+              },
+              "labels": {}
+            }
+          ]
+        },
+        "data": {
+          "values": [
+            [
+              1797586368886,
+              1797586368885
+            ],
+            [
+              "Fault",
+              "Rejected"
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              "Conveyor jam",
+              "USB supply voltage outside simulated limits; Optical sensor response too slow; Button functional test failed"
+            ],
+            [
+              "Conveyor",
+              "Close housing and perform quality inspection"
+            ]
+          ],
+          "nanos": [
+            [
+              10000,
+              994000
+            ],
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  }
+}

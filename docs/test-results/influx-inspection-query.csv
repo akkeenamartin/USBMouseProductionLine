@@ -1,0 +1,4 @@
+,result,table,_start,_stop,_time,_value,_field,_measurement,line,session
+,_result,0,1970-01-01T00:00:00Z,2026-12-18T09:26:14.937270695Z,2026-12-18T09:25:57.384742Z,5,usb_voltage,mouse_inspection,A,91d28c73-674d-46a7-b681-282c75140dc3
+,_result,0,1970-01-01T00:00:00Z,2026-12-18T09:26:14.937270695Z,2026-12-18T09:25:57.384795Z,4.5,usb_voltage,mouse_inspection,A,91d28c73-674d-46a7-b681-282c75140dc3
+

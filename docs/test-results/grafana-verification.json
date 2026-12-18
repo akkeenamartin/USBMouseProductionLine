@@ -1,0 +1,72 @@
+{
+  "result": "PASS",
+  "fixture_session": "768f1211-8285-4342-a888-dcd4e00c9b48",
+  "expected_completed": 2,
+  "expected_rejected": 1,
+  "expected_rejection_rate": 33.333333333333336,
+  "expected_jams": 1,
+  "panel_checks": [
+    {
+      "panel": "Completed mice",
+      "result": "PASS",
+      "numeric_values": [
+        2
+      ]
+    },
+    {
+      "panel": "Rejected mice",
+      "result": "PASS",
+      "numeric_values": [
+        1
+      ]
+    },
+    {
+      "panel": "Rejection rate (%)",
+      "result": "PASS",
+      "numeric_values": [
+        33.333333333333336
+      ]
+    },
+    {
+      "panel": "Conveyor jam count",
+      "result": "PASS",
+      "numeric_values": [
+        1
+      ]
+    },
+    {
+      "panel": "USB supply voltage (V)",
+      "result": "PASS",
+      "numeric_values": [
+        4.833333333333333
+      ]
+    },
+    {
+      "panel": "Optical sensor response (ms)",
+      "result": "PASS",
+      "numeric_values": [
+        8
+      ]
+    },
+    {
+      "panel": "Button test pass rate (%)",
+      "result": "PASS",
+      "numeric_values": [
+        66.66666666666667
+      ]
+    },
+    {
+      "panel": "Recent rejection and fault reasons",
+      "result": "PASS",
+      "numeric_values": [
+        4,
+        3
+      ]
+    }
+  ],
+  "empty_stats_are_zero": true,
+  "session_dropdown_verified": true,
+  "anonymous_viewer_can_read_dashboard": true,
+  "provisioned_queries_match_json": true,
+  "scope": "Fixture session only; All can include other stored simulation/verification runs."
+}

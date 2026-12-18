@@ -1,0 +1,28 @@
+USB mouse production demo — all readings and defects are simulated.
+Mouse #1 | Prepare lower housing | Stage passed
+Mouse #1 | Install optical sensor and circuit board | Stage passed
+Mouse #1 | Install buttons and scroll wheel | Stage passed
+Mouse #1 | Connect and secure USB cable | Stage passed
+Mouse #1 | Close housing and perform quality inspection | Stage passed
+Mouse #1 | Package accepted mouse | Completed
+Mouse #2 | Prepare lower housing | Stage passed
+Mouse #2 | Install optical sensor and circuit board | Stage passed
+Mouse #2 | Install buttons and scroll wheel | Stage passed
+Mouse #2 | Connect and secure USB cable | Stage passed
+Mouse #2 | Close housing and perform quality inspection | Stage passed
+Mouse #2 | Package accepted mouse | Completed
+Mouse #3 | Prepare lower housing | Stage passed
+Mouse #3 | Install optical sensor and circuit board | Rejected | Sensor or circuit board incorrectly fitted
+Mouse #4 | Prepare lower housing | Stage passed
+Mouse #4 | Install optical sensor and circuit board | Stage passed
+Mouse #4 | Install buttons and scroll wheel | Stage passed
+Mouse #4 | Connect and secure USB cable | Stage passed
+Mouse #4 | Close housing and perform quality inspection | Stage passed
+Mouse #4 | Package accepted mouse | Completed
+Mouse #5 | Prepare lower housing | Stage passed
+Mouse #5 | Install optical sensor and circuit board | Stage passed
+Mouse #5 | Install buttons and scroll wheel | Stage passed
+Mouse #5 | Connect and secure USB cable | Stage passed
+Mouse #5 | Close housing and perform quality inspection | Stage passed
+Mouse #5 | Package accepted mouse | Completed
+Completed: 4; rejected: 1; rejection rate: 20.0%

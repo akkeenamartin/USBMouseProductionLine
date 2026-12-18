@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "session": "91d28c73-674d-46a7-b681-282c75140dc3",
+    "production_events": 14,
+    "inspections": 2,
+    "fault_events": 1,
+    "completed": 1,
+    "rejected": 2,
+    "rejection_reasons_verified": true
+  },
+  "outage": {
+    "offline_hmi_events": 9,
+    "ui_heartbeat_observed": true,
+    "failed_writes": 9,
+    "written_after_recovery": 9,
+    "persisted_baseline_events": 14,
+    "callback_errors": [],
+    "all_offline_events_recovered": false,
+    "limitation": "Queue is memory-only; exhausted writes are not replayed."
+  },
+  "result": "PASS"
+}

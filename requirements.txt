@@ -1,0 +1,2 @@
+# Python standard library only (including tkinter, urllib and unittest).
+# Install Python with Tcl/Tk support. InfluxDB runs separately in Docker.

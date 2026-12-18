@@ -1,0 +1,11 @@
+,result,table,_start,_stop,_time,_value,_field,_measurement,line,result,session
+,_result,0,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:28.790612Z,1,event_count,mouse_production,A,Completed,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,1,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:28.964524Z,1,event_count,mouse_production,A,Rejected,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,2,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:28.619566Z,1,event_count,mouse_production,A,Stage passed,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,2,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:28.700528Z,1,event_count,mouse_production,A,Stage passed,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,2,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:28.879354Z,1,event_count,mouse_production,A,Stage passed,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,2,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:29.050757Z,1,event_count,mouse_production,A,Stage passed,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,2,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:29.142269Z,1,event_count,mouse_production,A,Stage passed,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,2,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:29.234982Z,1,event_count,mouse_production,A,Stage passed,0891261e-989c-4ac1-8074-d0d9640abafe
+,_result,2,1970-01-01T00:00:00Z,2026-12-18T09:26:32.133278501Z,2026-12-18T09:26:29.318634Z,1,event_count,mouse_production,A,Stage passed,0891261e-989c-4ac1-8074-d0d9640abafe
+

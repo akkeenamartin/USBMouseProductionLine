@@ -1,0 +1,53 @@
+name: usb-mouse-production
+services:
+  influxdb:
+    image: influxdb:2.7
+    ports:
+      - "127.0.0.1:${INFLUX_PORT:-8087}:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USERNAME:?Run init_env.py first}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD:?Run init_env.py first}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:?Run init_env.py first}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG:-usb-mouse}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-mouse-production}
+    volumes:
+      - influx-data:/var/lib/influxdb2
+      - influx-config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping", "--host", "http://localhost:8086"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.0.0
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?Run init_env.py first}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Run init_env.py first}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/usb-mouse.json
+      INFLUX_ORG: ${INFLUX_ORG:-usb-mouse}
+      INFLUX_BUCKET: ${INFLUX_BUCKET:-mouse-production}
+      INFLUX_TOKEN: ${INFLUX_TOKEN:?Run init_env.py first}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  influx-data:
+  influx-config:
+  grafana-data:

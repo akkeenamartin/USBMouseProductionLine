@@ -1,0 +1,511 @@
+{
+  "uid": "usb-mouse-production",
+  "title": "USB Mouse Production Monitoring",
+  "description": "Simulated production. Panels count only stored events in the selected time range and sessions; All includes verification sessions. HMI counters are current-run totals, so they can differ. No durable offline replay.",
+  "tags": [
+    "USB mouse",
+    "simulation"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "refresh": "5s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Completed mice",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Stored finish events in the selected time range and sessions; excludes unconfirmed offline events.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "import \"array\"\ncounted = from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"completed_delta\")\n  |> keep(columns: [\"_value\"])\ncounted_sum = union(tables: [array.from(rows: [{_value: 0}]), counted])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\ncounted_sum"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "custom": {},
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Rejected mice",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Stored finish events in the selected time range and sessions; excludes unconfirmed offline events.",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "import \"array\"\ncounted = from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"rejected_delta\")\n  |> keep(columns: [\"_value\"])\ncounted_sum = union(tables: [array.from(rows: [{_value: 0}]), counted])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\ncounted_sum"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "custom": {},
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Rejection rate (%)",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Rejected / (completed + rejected) stored finish events in this time range. No finished events displays 0% (not a measured yield).",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "import \"array\"\ncompleted = from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"completed_delta\")\n  |> keep(columns: [\"_value\"])\ncompleted_sum = union(tables: [array.from(rows: [{_value: 0}]), completed])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\nrejected = from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\" and r._field == \"rejected_delta\")\n  |> keep(columns: [\"_value\"])\nrejected_sum = union(tables: [array.from(rows: [{_value: 0}]), rejected])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\nc = completed_sum |> findRecord(fn: (key) => true, idx: 0)\nr = rejected_sum |> findRecord(fn: (key) => true, idx: 0)\ntotal = float(v: c._value + r._value)\narray.from(rows: [{_value: if total > 0.0 then 100.0 * float(v: r._value) / total else 0.0}])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "custom": {},
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Conveyor jam count",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Stored conveyor-fault events in the selected time range and sessions.",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "import \"array\"\ncounted = from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_machine_events\" and r._field == \"fault_count\")\n  |> keep(columns: [\"_value\"])\ncounted_sum = union(tables: [array.from(rows: [{_value: 0}]), counted])\n  |> group(columns: [])\n  |> sum(column: \"_value\")\ncounted_sum"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "yellow"
+          },
+          "custom": {},
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 5,
+      "title": "USB supply voltage (V)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Simulated QC readings. Points are time-window means across selected sessions. Gaps are not filled. Teaching limits are not validated product specifications.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_inspection\" and r._field == \"usb_voltage\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "volt",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "always",
+            "pointSize": 5,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "hidden"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Optical sensor response (ms)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Simulated QC readings. Points are time-window means across selected sessions. Gaps are not filled. Teaching limits are not validated product specifications.",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_inspection\" and r._field == \"sensor_response_ms\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "always",
+            "pointSize": 5,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "hidden"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Button test pass rate (%)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Simulated QC readings. Points are time-window means across selected sessions. Gaps are not filled. Teaching limits are not validated product specifications.",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_inspection\" and r._field == \"buttons_passed\")\n  |> map(fn: (r) => ({r with _value: if r._value then 100.0 else 0.0}))\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "always",
+            "pointSize": 5,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 100,
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "hidden"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Recent rejection and fault reasons",
+      "type": "table",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "usb-mouse-influx"
+      },
+      "description": "Latest 10 stored rejections/faults in this selection. Mouse ID 0 means no unit was active at the machine fault.",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "usb-mouse-influx"
+          },
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r.session =~ /^${session:regex}$/)\n  |> filter(fn: (r) => r._measurement == \"mouse_production\")\n  |> filter(fn: (r) => r.result == \"Rejected\" or r.result == \"Fault\")\n  |> filter(fn: (r) => r._field == \"reason\" or r._field == \"stage\" or r._field == \"mouse_id\")\n  |> pivot(rowKey: [\"_time\", \"session\", \"result\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [])\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 10)\n  |> keep(columns: [\"_time\", \"mouse_id\", \"result\", \"stage\", \"reason\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "_time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Time"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "mouse_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Mouse"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "result"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Result"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stage"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Stage"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Reason"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md",
+        "sortBy": [
+          {
+            "displayName": "Time",
+            "desc": true
+          }
+        ]
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "session",
+        "label": "Run / session",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "usb-mouse-influx"
+        },
+        "refresh": 2,
+        "multi": false,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "query": "import \"influxdata/influxdb/schema\"\nschema.tagValues(bucket: v.defaultBucket, tag: \"session\", start: v.timeRangeStart, stop: v.timeRangeStop)",
+        "definition": "Sessions containing stored events in the selected time range",
+        "options": []
+      }
+    ]
+  }
+}
